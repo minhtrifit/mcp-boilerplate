@@ -1,3 +1,70 @@
+# MCP Boilerplate
+
+A reusable MCP Server boilerplate built with Python,
+FastMCP, Docker and Docker Compose.
+
+## Tech Stack
+
+- Python 3.12
+- MCP Python SDK
+- FastMCP
+- python-dotenv
+- watchfiles (development auto-reload)
+- Docker
+- Docker Compose
+
+## Getting Started
+
+### Setup Environment
+
+```console
+cp .env.example .env
+```
+
+### Install Dependencies
+
+```console
+python -m venv venv
+```
+
+# Windows
+
+```console
+venv\Scripts\activate
+```
+
+# Linux / macOS
+
+```console
+source venv/bin/activate
+```
+
+```console
+python -m pip install -r requirements-dev.txt
+```
+
+### Run Development Server Directly (No Auto-Reload)
+
+```console
+python -m app.server
+```
+
+Restart the process manually after changing code.
+
+### Run Development Server with Auto-Reload
+
+```console
+watchfiles --filter python "python -m app.server"
+```
+
+Auto-reload is for local development. Docker uses the production dependencies and starts the server without a file watcher.
+
+### Run with Docker
+
+```console
+docker compose up -d --build
+```
+
 ## MCP Server Endpoint
 
 After starting the MCP Server, it will be available at:
