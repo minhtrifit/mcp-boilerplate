@@ -43,6 +43,15 @@ source venv/bin/activate
 python -m pip install -r requirements-dev.txt
 ```
 
+### Lint and Format
+
+Lint and format the Python code:
+
+```console
+ruff check .
+ruff format .
+```
+
 ### Run Development Server Directly (No Auto-Reload)
 
 ```console

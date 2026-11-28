@@ -7,7 +7,9 @@ def register(mcp: FastMCP) -> None:
         """Check whether the MCP request included a user-mcp-safe-key token."""
         request = ctx.request_context.request
         if request is None:
-            return "No HTTP request context is available; this connection may use stdio."
+            return (
+                "No HTTP request context is available; this connection may use stdio."
+            )
 
         user_token = request.headers.get("user-mcp-safe-key", "")
         if not user_token.strip():
