@@ -10,6 +10,7 @@ FastMCP, Docker and Docker Compose.
 - FastMCP
 - python-dotenv
 - watchfiles (development auto-reload)
+- poethepoet (development task runner)
 - Docker
 - Docker Compose
 
@@ -63,10 +64,10 @@ Restart the process manually after changing code.
 ### Run Development Server with Auto-Reload
 
 ```console
-watchfiles --filter python "python -m app.server"
+poe dev
 ```
 
-Auto-reload is for local development. Docker uses the production dependencies and starts the server without a file watcher.
+`poe dev` starts the server with auto-reload. Auto-reload is for local development. Docker uses the production dependencies and starts the server without a file watcher.
 
 ### Run with Docker
 
