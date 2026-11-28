@@ -1,0 +1,22 @@
+services:
+  mcp-boilerplate:
+    container_name: mcp-boilerplate
+
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    ports:
+      - "127.0.0.1:8000:8000"
+
+    networks:
+      - mcp-network
+
+networks:
+  mcp-network:
+    driver: bridge
