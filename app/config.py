@@ -17,7 +17,7 @@ class Settings:
     )
 
     MCP_HOST: str = os.getenv("MCP_HOST", "0.0.0.0")
-    MCP_PORT: int = int(os.getenv("MCP_PORT", "8000"))
+    MCP_PORT: int = int(os.getenv("MCP_PORT", "8080"))
 
     MCP_TRANSPORT: str = os.getenv(
         "MCP_TRANSPORT",

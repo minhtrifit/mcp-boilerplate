@@ -4,8 +4,8 @@ After starting the MCP Server, it will be available at:
 
 | Environment | URL                           |
 | ----------- | ----------------------------- |
-| Local       | `http://localhost:8000/mcp`   |
-| Docker      | `http://localhost:8000/mcp`   |
+| Local       | `http://localhost:8080/mcp`   |
+| Docker      | `http://localhost:8080/mcp`   |
 | Production  | `https://your-domain.com/mcp` |
 
 ### Endpoint Configuration
@@ -14,7 +14,7 @@ The MCP endpoint is configured through environment variables:
 
 ```env
 MCP_HOST=0.0.0.0
-MCP_PORT=8000
+MCP_PORT=8080
 MCP_TRANSPORT=streamable-http
 ```
 
@@ -25,7 +25,7 @@ MCP_TRANSPORT=streamable-http
 | Transport    | Streamable HTTP   |
 | Endpoint     | `/mcp`            |
 | HTTP Method  | POST, GET, DELETE |
-| Default Port | 8000              |
+| Default Port | 8080              |
 
 ### Test Connection
 
@@ -38,7 +38,7 @@ npx @modelcontextprotocol/inspector
 Connection URL:
 
 ```text
-http://localhost:8000/mcp
+http://localhost:8080/mcp
 ```
 
 ## Claude Desktop Integration
@@ -65,7 +65,7 @@ docker compose up -d --build
 MCP Endpoint:
 
 ```text
-http://localhost:8000/mcp
+http://localhost:8080/mcp
 ```
 
 ### 3. Configure Claude Desktop
@@ -91,7 +91,7 @@ Add the following configuration:
   "mcpServers": {
     "mcp-boilerplate": {
       "command": "npx",
-      "args": ["-y", "mcp-remote", "http://localhost:8000/mcp", "--allow-http"]
+      "args": ["-y", "mcp-remote", "http://localhost:8080/mcp", "--allow-http"]
     }
   }
 }
@@ -126,7 +126,7 @@ Hello World! Welcome to MCP Boilerplate.
 If Claude Desktop cannot connect:
 
 - Make sure the MCP Server is running.
-- Verify that `http://localhost:8000/mcp` is accessible.
+- Verify that `http://localhost:8080/mcp` is accessible.
 - Check that Node.js and npm are installed.
 - Make sure `mcp-remote` can be executed through `npx`.
 - Check Claude Desktop logs.

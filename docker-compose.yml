@@ -12,7 +12,7 @@ services:
       - .env
 
     ports:
-      - "${MCP_PORT:-8000}:8000"
+      - "${MCP_PORT}:8080"
 
     networks:
       - mcp-network

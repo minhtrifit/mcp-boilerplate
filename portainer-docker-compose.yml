@@ -22,7 +22,7 @@ services:
       LOG_LEVEL: "${LOG_LEVEL}"
 
     ports:
-      - "127.0.0.1:${MCP_PORT}:${MCP_PORT}"
+      - "${MCP_PORT}:${MCP_PORT}"
 
     networks:
       - mcp-network
