@@ -91,10 +91,68 @@ Add the following configuration:
   "mcpServers": {
     "mcp-boilerplate": {
       "command": "npx",
-      "args": ["-y", "mcp-remote", "http://localhost:8080/mcp", "--allow-http"]
+      "args": [
+        "-y",
+        "mcp-remote",
+        "http://localhost:8080/mcp",
+        "--allow-http",
+        "--header",
+        "user-mcp-safe-key:${APP_AUTH_TOKEN}"
+      ],
+      "env": {
+        "APP_AUTH_TOKEN": "replace-with-the-users-existing-key"
+      }
     }
   }
 }
+```
+
+`APP_AUTH_TOKEN` receives the key the user already has in your application.
+For example, if the app issued `user-safe-key`, configure:
+
+```json
+"env": {
+  "APP_AUTH_TOKEN": "user-safe-key"
+}
+```
+
+The request header sent to the MCP Server will be:
+
+```text
+user-mcp-safe-key: user-safe-key
+```
+
+You may place the key directly in `args` instead:
+
+```json
+"args": [
+  "-y",
+  "mcp-remote",
+  "http://localhost:8080/mcp",
+  "--allow-http",
+  "--header",
+  "user-mcp-safe-key:replace-with-the-users-existing-key"
+]
+```
+
+However, the `env` or `--header-file` approach keeps the key out of command
+arguments. To use a header file:
+
+```json
+"args": [
+  "-y",
+  "mcp-remote",
+  "http://localhost:8080/mcp",
+  "--allow-http",
+  "--header-file",
+  "C:\\Users\\YourName\\.config\\mcp-boilerplate-headers.txt"
+]
+```
+
+The file content is:
+
+```text
+user-mcp-safe-key: replace-with-the-users-existing-key
 ```
 
 If you already have other MCP servers configured, add `mcp-boilerplate` inside the existing `mcpServers` object instead of replacing the entire configuration.

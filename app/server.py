@@ -4,6 +4,7 @@ import logging
 from mcp.server.fastmcp import FastMCP
 
 from app.config import settings
+from app.tools import register_tools
 
 
 logging.basicConfig(
@@ -23,11 +24,7 @@ mcp = FastMCP(
     json_response=True,
 )
 
-
-@mcp.tool()
-def hello(name: str = "World") -> str:
-    """Test MCP server connection."""
-    return f"Hello {name}! Welcome to {settings.APP_NAME}."
+register_tools(mcp)
 
 
 def main():
