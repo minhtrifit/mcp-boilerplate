@@ -8,9 +8,6 @@ services:
 
     restart: unless-stopped
 
-    env_file:
-      - .env
-
     environment:
       APP_NAME: "${APP_NAME}"
       APP_ENV: "${APP_ENV}"
